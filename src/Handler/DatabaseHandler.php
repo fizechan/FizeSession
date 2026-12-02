@@ -21,9 +21,9 @@ class DatabaseHandler extends SessionHandler implements SessionHandlerInterface
     private array $config;
 
     /**
-     * @var DbCore 实际 DB 对象
+     * @var DbCore|null 实际 DB 对象
      */
-    private DbCore $db;
+    private ?DbCore $db;
 
     /**
      * 构造
