@@ -14,24 +14,11 @@ use SessionHandlerInterface;
  */
 class FileHandler extends SessionHandler implements SessionHandlerInterface
 {
-    /**
-     * @var array 配置
-     */
-    private $config;
 
     /**
      * @var string 存储会话的路径
      */
-    private $savePath;
-
-    /**
-     * 构造
-     * @param array $config 配置
-     */
-    public function __construct(array $config = [])
-    {
-        $this->config = $config;
-    }
+    private string $savePath;
 
     /**
      * 打开 session

@@ -18,17 +18,17 @@ class RedisHandler extends SessionHandler implements SessionHandlerInterface
     /**
      * @var array
      */
-    private $config;
+    private array $config;
 
     /**
      * @var Redis Redis对象
      */
-    private $redis;
+    private Redis $redis;
 
     /**
      * @var int Session有效时间
      */
-    protected $lifeTime = 3600;
+    protected int $lifeTime = 3600;
 
     /**
      * 构造

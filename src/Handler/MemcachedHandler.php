@@ -18,12 +18,12 @@ class MemcachedHandler extends SessionHandler implements SessionHandlerInterface
     /**
      * @var array
      */
-    private $config;
+    private array $config;
 
     /**
      * @var Memcached Memcached对象
      */
-    protected $memcached;
+    protected Memcached $memcached;
 
     /**
      * 构造
