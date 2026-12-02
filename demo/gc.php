@@ -1,9 +1,9 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-Session::start();
+SessionEngine::start();
 
-$num = Session::gc();
+$num = SessionEngine::gc();
 var_dump($num);

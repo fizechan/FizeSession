@@ -1,9 +1,9 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-Session::start();
+SessionEngine::start();
 
 $_SESSION['admin'] = [
     'name' => '陈峰展',
@@ -14,4 +14,4 @@ $_SESSION['admin'] = [
 echo '可以输出';
 var_dump($_SESSION);
 
-Session::writeClose();  //主动触发
+SessionEngine::writeClose();  //主动触发

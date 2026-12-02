@@ -1,10 +1,10 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-$id = Session::createId();
+$id = SessionEngine::createId();
 var_dump($id);
 
-$id = Session::createId('pres-');
+$id = SessionEngine::createId('pres-');
 var_dump($id);

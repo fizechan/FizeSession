@@ -2,13 +2,13 @@
 require_once "../../../vendor/autoload.php";
 
 use Fize\Session\Handler\FileHandler;
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
 $class = '\\fize\\session\\handler\\File';
 $handler = new FileHandler();
-Session::setSaveHandler($handler);
-Session::savePath(__DIR__ . '/../../temp');
+SessionEngine::setSaveHandler($handler);
+SessionEngine::savePath(__DIR__ . '/../../temp');
 
-Session::start();
+SessionEngine::start();
 
 echo '打开 session';

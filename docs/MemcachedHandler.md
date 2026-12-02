@@ -122,9 +122,9 @@ public function gc($max_lifetime): bool
 ### 单机
 
 ```php
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-new Session([
+new SessionEngine([
     'save_handler' => [
         'type'   => 'Memcached',
         'config' => [
@@ -141,7 +141,7 @@ new Session([
 
 ```php
 use Fize\Session\Handler\MemcachedHandler;
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
 $handler = new MemcachedHandler([
     'servers' => [
@@ -150,8 +150,8 @@ $handler = new MemcachedHandler([
     ],
     'expires' => 1800,
 ]);
-Session::setSaveHandler($handler);
-Session::start();
+SessionEngine::setSaveHandler($handler);
+SessionEngine::start();
 ```
 
 ---

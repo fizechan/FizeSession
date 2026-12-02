@@ -238,7 +238,7 @@ RuntimeException: 暂不支持{type}数据库驱动
 
 ```php
 use Fize\Session\Handler\DatabaseHandler;
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
 $config = [
     'table'    => 'sys_session',
@@ -256,7 +256,7 @@ $config = [
 
 DatabaseHandler::init($config);
 
-new Session([
+new SessionEngine([
     'save_handler' => [
         'type'              => 'Database',
         'config'            => $config,
@@ -274,11 +274,11 @@ $_SESSION['admin'] = [
 
 ```php
 use Fize\Session\Handler\DatabaseHandler;
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
 $handler = new DatabaseHandler($config);
-Session::setSaveHandler($handler);
-Session::start();
+SessionEngine::setSaveHandler($handler);
+SessionEngine::start();
 ```
 
 ---

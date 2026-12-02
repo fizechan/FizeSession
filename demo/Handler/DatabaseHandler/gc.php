@@ -2,7 +2,7 @@
 require_once "../../../vendor/autoload.php";
 
 use Fize\Session\Handler\DatabaseHandler;
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
 $config = [
     'db' => [
@@ -17,11 +17,11 @@ $config = [
     'table' => 'sys_session'
 ];
 $handler = new DatabaseHandler($config);
-Session::setSaveHandler($handler);
-Session::cacheExpire(1);
-Session::setCookieParams(60);
+SessionEngine::setSaveHandler($handler);
+SessionEngine::cacheExpire(1);
+SessionEngine::setCookieParams(60);
 
-Session::start(['gc_maxlifetime' => 60]);
-Session::gc();
+SessionEngine::start(['gc_maxlifetime' => 60]);
+SessionEngine::gc();
 
 echo '垃圾回收 session';

@@ -120,9 +120,9 @@ public function __construct(array $config = [])
 5. `status() === PHP_SESSION_NONE` 时调用 `start($config['options'])`。
 
 ```php
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-new Session([
+new SessionEngine([
     'name'         => 'APPSESSID',
     'save_path'    => '/tmp/sessions',
     'save_handler' => [
@@ -496,14 +496,14 @@ public static function setSaveHandler(SessionHandler $handler, bool $register_sh
 
 ```php
 use Fize\Session\Handler\DatabaseHandler;
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
 $handler = new DatabaseHandler([
     'table'    => 'session',
     'database' => [ /* ... */ ],
 ]);
-Session::setSaveHandler($handler);
-Session::start();
+SessionEngine::setSaveHandler($handler);
+SessionEngine::start();
 ```
 
 ---
@@ -596,13 +596,13 @@ Session::writeClose();
 ## 完整示例
 
 ```php
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-Session::name('APPSESSID');
-Session::setCookieParams(86400, '/', null, true, true);
-Session::cacheLimiter('nocache');
+SessionEngine::name('APPSESSID');
+SessionEngine::setCookieParams(86400, '/', null, true, true);
+SessionEngine::cacheLimiter('nocache');
 
-new Session([
+new SessionEngine([
     'save_handler' => [
         'type'   => 'File',
         'config' => [],
@@ -615,7 +615,7 @@ new Session([
 ]);
 
 if (empty($_SESSION['initiated'])) {
-    Session::regenerateId(true);
+    SessionEngine::regenerateId(true);
     $_SESSION['initiated'] = true;
 }
 

@@ -1,12 +1,12 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-Session::start();
-$id1 = Session::id();
-$rst = Session::regenerateId();
-$id2 = Session::id();
+SessionEngine::start();
+$id1 = SessionEngine::id();
+$rst = SessionEngine::regenerateId();
+$id2 = SessionEngine::id();
 var_dump($id1);
 var_dump($rst);
 var_dump($id2);

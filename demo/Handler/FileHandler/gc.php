@@ -2,15 +2,15 @@
 require_once "../../../vendor/autoload.php";
 
 use Fize\Session\Handler\FileHandler;
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
 $handler = new FileHandler();
-Session::setSaveHandler($handler);
-Session::savePath(__DIR__ . '/../../temp');
-Session::cacheExpire(1);
-Session::setCookieParams(60);
+SessionEngine::setSaveHandler($handler);
+SessionEngine::savePath(__DIR__ . '/../../temp');
+SessionEngine::cacheExpire(1);
+SessionEngine::setCookieParams(60);
 
-Session::start(['gc_maxlifetime' => 60]);
-Session::gc();
+SessionEngine::start(['gc_maxlifetime' => 60]);
+SessionEngine::gc();
 
 echo '垃圾回收 session';

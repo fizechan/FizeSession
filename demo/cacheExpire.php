@@ -1,11 +1,11 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-Session::cacheExpire(30);
-$cache_expire = Session::cacheExpire();
+SessionEngine::cacheExpire(30);
+$cache_expire = SessionEngine::cacheExpire();
 
-Session::start();
+SessionEngine::start();
 
 echo "The cached session pages expire after $cache_expire minutes";

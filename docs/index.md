@@ -143,9 +143,9 @@ Fize\Session\Handler\  →  src/Handler/
 适合在应用入口完成全部会话配置：
 
 ```php
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-new Session([
+new SessionEngine([
     'name'          => 'PHPSESSID',
     'save_path'     => '/tmp/sessions',
     'cache_expire'  => 180,
@@ -173,15 +173,15 @@ $_SESSION['uid'] = 1;
 
 ```php
 use Fize\Session\Handler\FileHandler;
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
 $handler = new FileHandler();
-Session::setSaveHandler($handler);
-Session::savePath(sys_get_temp_dir() . '/sessions');
-Session::start();
+SessionEngine::setSaveHandler($handler);
+SessionEngine::savePath(sys_get_temp_dir() . '/sessions');
+SessionEngine::start();
 
 $_SESSION['uid'] = 1;
-Session::writeClose();
+SessionEngine::writeClose();
 ```
 
 ---
@@ -191,9 +191,9 @@ Session::writeClose();
 ### 使用 PHP 原生文件存储
 
 ```php
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-new Session([
+new SessionEngine([
     'save_path' => sys_get_temp_dir(),
 ]);
 
@@ -203,9 +203,9 @@ $_SESSION['user'] = ['name' => 'Fize'];
 ### 使用 Redis
 
 ```php
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-new Session([
+new SessionEngine([
     'save_handler' => [
         'type'   => 'Redis',
         'config' => [
@@ -223,7 +223,7 @@ new Session([
 
 ```php
 use Fize\Session\Handler\DatabaseHandler;
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
 $handlerConfig = [
     'table'    => 'session',
@@ -241,7 +241,7 @@ $handlerConfig = [
 
 DatabaseHandler::init($handlerConfig);
 
-new Session([
+new SessionEngine([
     'save_handler' => [
         'type'   => 'Database',
         'config' => $handlerConfig,
@@ -276,7 +276,7 @@ new Session([
 ```php
 use SessionHandler;
 use SessionHandlerInterface;
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
 class CustomHandler extends SessionHandler implements SessionHandlerInterface
 {
@@ -288,8 +288,8 @@ class CustomHandler extends SessionHandler implements SessionHandlerInterface
     public function gc($max_lifetime): bool { return true; }
 }
 
-Session::setSaveHandler(new CustomHandler());
-Session::start();
+SessionEngine::setSaveHandler(new CustomHandler());
+SessionEngine::start();
 ```
 
 `read()` 必须返回会话编码字符串（找不到记录时返回空字符串，不要返回 `false`，以免 PHP 7.1+ 发出警告）。`write()` 收到的 `$data` 已是 PHP 会话序列化结果，处理器不应再按业务数组理解它。

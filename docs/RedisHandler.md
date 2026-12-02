@@ -122,9 +122,9 @@ public function gc($max_lifetime): bool
 ### 通过 Session 配置
 
 ```php
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-new Session([
+new SessionEngine([
     'save_handler' => [
         'type'   => 'Redis',
         'config' => [
@@ -145,15 +145,15 @@ $_SESSION['uid'] = 1001;
 
 ```php
 use Fize\Session\Handler\RedisHandler;
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
 $handler = new RedisHandler([
     'host'    => '127.0.0.1',
     'port'    => 6379,
     'expires' => 1800,
 ]);
-Session::setSaveHandler($handler);
-Session::start();
+SessionEngine::setSaveHandler($handler);
+SessionEngine::start();
 ```
 
 ---

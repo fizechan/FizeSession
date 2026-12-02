@@ -1,10 +1,10 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-$str = Session::savePath('../temp');
-Session::start();
+$str = SessionEngine::savePath('../temp');
+SessionEngine::start();
 
 $_SESSION['admin'] = [
     'name' => '陈峰展',
@@ -14,5 +14,5 @@ $_SESSION['admin'] = [
 
 var_dump($str);
 
-$str_now = Session::savePath();
+$str_now = SessionEngine::savePath();
 var_dump($str_now);

@@ -121,14 +121,14 @@ public function gc($max_lifetime): bool
 ### 通过 Session 配置加载
 
 ```php
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
 $savePath = __DIR__ . '/runtime/sessions';
 if (!is_dir($savePath)) {
     mkdir($savePath, 0770, true);
 }
 
-new Session([
+new SessionEngine([
     'save_path'    => $savePath,
     'save_handler' => [
         'type'   => 'File',
@@ -149,12 +149,12 @@ $_SESSION['admin'] = [
 
 ```php
 use Fize\Session\Handler\FileHandler;
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
 $handler = new FileHandler();
-Session::setSaveHandler($handler);
-Session::savePath(__DIR__ . '/runtime/sessions');
-Session::start();
+SessionEngine::setSaveHandler($handler);
+SessionEngine::savePath(__DIR__ . '/runtime/sessions');
+SessionEngine::start();
 ```
 
 对应 demo：`demo/Handler/FileHandler/*.php`。

@@ -1,7 +1,7 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
 $config = [
     'save_handler'      => [
@@ -21,7 +21,7 @@ $config = [
         'register_shutdown' => true
     ]
 ];
-new Session($config);
+new SessionEngine($config);
 
 $_SESSION['admin'] = [
     'name' => '中华人民共和国2',

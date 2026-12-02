@@ -1,15 +1,15 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
 unset($_SESSION);
 
-$status1 = Session::status();
+$status1 = SessionEngine::status();
 
-Session::start();
+SessionEngine::start();
 
-$status2 = Session::status();
+$status2 = SessionEngine::status();
 
 $_SESSION['admin'] = [
     'name' => '陈峰展',
@@ -17,7 +17,7 @@ $_SESSION['admin'] = [
     'time' => date('Y-m-d H:i:s')
 ];
 
-$status3 = Session::status();
+$status3 = SessionEngine::status();
 
 var_dump($status1);
 var_dump($status2);

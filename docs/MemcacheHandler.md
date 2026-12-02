@@ -129,9 +129,9 @@ public function gc($max_lifetime): bool
 ## 使用示例（仅维护旧代码）
 
 ```php
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-new Session([
+new SessionEngine([
     'save_handler' => [
         'type'   => 'Memcache',
         'config' => [

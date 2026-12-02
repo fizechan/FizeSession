@@ -1,13 +1,13 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-Session::start();
+SessionEngine::start();
 if (!isset($_SESSION['count'])) {
     $_SESSION['count'] = 1;
 } else {
     $_SESSION['count']++;
 }
-Session::abort();
+SessionEngine::abort();
 echo $_SESSION['count'];

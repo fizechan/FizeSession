@@ -2,11 +2,11 @@
 
 namespace Tests;
 
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 use GuzzleHttp\Client;
 use PHPUnit\Framework\TestCase;
 
-class TestSession extends TestCase
+class TestSessionEngine extends TestCase
 {
 
     /**
@@ -46,6 +46,6 @@ class TestSession extends TestCase
     public function testAction()
     {
         echo '测试Session';
-        self::assertNotEmpty(Session::id());
+        self::assertNotEmpty(SessionEngine::id());
     }
 }

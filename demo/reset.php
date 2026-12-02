@@ -1,9 +1,9 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-Session::start();
+SessionEngine::start();
 
 $_SESSION['admin'] = [
     'name' => '陈峰展',
@@ -11,5 +11,5 @@ $_SESSION['admin'] = [
     'time' => date('Y-m-d H:i:s')
 ];
 
-Session::reset();
+SessionEngine::reset();
 var_dump($_SESSION);  // 最后一次保存值

@@ -1,9 +1,9 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-Session::cacheLimiter('private');
-$cache_limiter = Session::cacheLimiter();
+SessionEngine::cacheLimiter('private');
+$cache_limiter = SessionEngine::cacheLimiter();
 
 echo "The cache limiter is now set to $cache_limiter<br />";

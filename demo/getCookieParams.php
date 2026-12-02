@@ -1,9 +1,9 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-Session::start();
+SessionEngine::start();
 
-$info = Session::getCookieParams();
+$info = SessionEngine::getCookieParams();
 var_dump($info);

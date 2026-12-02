@@ -1,13 +1,13 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-$rst = Session::moduleName('redis');
+$rst = SessionEngine::moduleName('redis');
 var_dump($rst);
 
-Session::savePath('192.168.56.101:6379');
-Session::start();
+SessionEngine::savePath('192.168.56.101:6379');
+SessionEngine::start();
 
-$name = Session::moduleName();
+$name = SessionEngine::moduleName();
 var_dump($name);

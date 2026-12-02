@@ -1,9 +1,9 @@
 <?php
 require_once "../vendor/autoload.php";
 
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
-Session::start();
+SessionEngine::start();
 
 $_SESSION['admin'] = [
     'name' => '陈峰展',
@@ -13,6 +13,6 @@ $_SESSION['admin'] = [
 
 var_dump($_SESSION);
 
-Session::unset();
+SessionEngine::unset();
 
 var_dump($_SESSION);

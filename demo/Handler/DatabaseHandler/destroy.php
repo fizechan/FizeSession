@@ -2,7 +2,7 @@
 require_once "../../../vendor/autoload.php";
 
 use Fize\Session\Handler\DatabaseHandler;
-use Fize\Session\Session;
+use Fize\Session\SessionEngine;
 
 $config = [
     'db' => [
@@ -17,10 +17,10 @@ $config = [
     'table' => 'sys_session'
 ];
 $handler = new DatabaseHandler($config);
-Session::setSaveHandler($handler);
+SessionEngine::setSaveHandler($handler);
 
-Session::start();
+SessionEngine::start();
 
-Session::destroy();
+SessionEngine::destroy();
 
 echo '删除 session';
